@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PackageTrackerApp.Views.TrackingPage"
+             Title="Rastreamento de Pacote">
+    <VerticalStackLayout Spacing="20" Padding="30">
+        <Label Text="Insira o código de rastreamento:"
+               FontSize="18" />
+        <Entry x:Name="TrackingCodeEntry"
+               Placeholder="Ex: ABC123456BR"
+               Text="{Binding TrackingCode}" />
+        <Button Text="Rastrear"
+                Command="{Binding SearchCommand}"
+                Clicked="OnSearchClicked" />
+    </VerticalStackLayout>
+</ContentPage>

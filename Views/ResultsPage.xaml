@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PackageTrackerApp.Views.ResultsPage"
+             Title="Resultados do Rastreamento">
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="20">
+            <Label Text="Informações do Pacote"
+                   FontSize="24" FontAttributes="Bold" />
+
+            <Label Text="ID do Pacote:" FontAttributes="Bold" />
+            <Label Text="{Binding Package.Id}" />
+
+            <Label Text="Status Atual:" FontAttributes="Bold" />
+            <Label Text="{Binding Package.Status}" />
+
+            <Label Text="Data de Envio:" FontAttributes="Bold" />
+            <Label Text="{Binding Package.ShipmentDate, StringFormat='{0:dd/MM/yyyy}'}" />
+
+            <Label Text="Data Prevista de Entrega:" FontAttributes="Bold" />
+            <Label Text="{Binding Package.EstimatedDeliveryDate, StringFormat='{0:dd/MM/yyyy}'}" />
+
+            <Label Text="Localização Atual:" FontAttributes="Bold" />
+            <Label Text="{Binding Package.CurrentLocation}" />
+
+            <Label Text="Histórico de Eventos:" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding Package.EventHistory}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}" Margin="0,5" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Voltar" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
